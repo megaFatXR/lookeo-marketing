@@ -9,6 +9,7 @@ import Lookbook from '../components/Lookbook.astro';
 // import Occasions from '../components/Occasions.astro';
 import PrivacyNote from '../components/PrivacyNote.astro';
 import Steps from '../components/Steps.astro';
+import TriedOn from '../components/TriedOn.astro';
 import { APP_RELEASED, APP_STORE_URL, BRAND_NAME, SITE_DESCRIPTION } from '../consts';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../lib/url';
@@ -75,6 +76,7 @@ const structuredData = {
 		<Lookbook />
 		{/* <Occasions /> */}
 		<Different />
+		<TriedOn />
 		<PrivacyNote />
 		<div class="container faq-wrap">
 			<Faq title="Questions" items={faq} />
