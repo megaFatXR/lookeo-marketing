@@ -4,7 +4,7 @@
 // the small previews in thumbs/. Rebuild the zip when a file changes.
 import Footer from '../components/Footer.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { APP_RELEASED, APP_STORE_URL, BRAND_NAME, CITY, CONTACT_EMAIL } from '../consts';
+import { APP_RELEASED, APP_STORE_URL, BRAND_NAME, CITY, CONTACT_EMAIL, PLAY_STORE_URL } from '../consts';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../lib/url';
 
@@ -14,8 +14,8 @@ const facts = [
 	['Name', `${BRAND_NAME}: Stylist & Try On`],
 	['What it is', 'A personal stylist app: whole looks from real pieces in your budget, tried on a photo of you'],
 	['Made in', `${CITY}, Spain, by a small independent team`],
-	['Platforms', 'iPhone (iOS 26 and later). Android coming soon'],
-	['Availability', APP_RELEASED ? 'App Store' : 'Coming soon to the App Store'],
+	['Platforms', APP_RELEASED ? 'iPhone (iOS 26 and later) and Android (9 and later)' : 'Android (9 and later). iPhone (iOS 26 and later) coming soon'],
+	['Availability', APP_RELEASED ? 'App Store and Google Play' : 'Google Play. Coming soon to the App Store'],
 	['Countries', 'Austria, Belgium, Finland, France, Germany, Ireland, Italy, Netherlands, Norway, Portugal, Spain, Sweden, United Kingdom and United States'],
 	['Languages', 'English, Spanish, French, Italian and Portuguese'],
 	['Price', 'Free to download, with 3 free try-ons. More try-ons come in packs'],
@@ -71,7 +71,19 @@ const screenshots = [
 					<div>
 						<dt>{term}</dt>
 						<dd>
-							{term === 'Availability' && APP_RELEASED ? <a href={APP_STORE_URL}>{value}</a> : value}
+							{term === 'Availability' ? (
+								APP_RELEASED ? (
+									<>
+										<a href={APP_STORE_URL}>App Store</a> and <a href={PLAY_STORE_URL}>Google Play</a>
+									</>
+								) : (
+									<>
+										<a href={PLAY_STORE_URL}>Google Play</a>. Coming soon to the App Store
+									</>
+								)
+							) : (
+								value
+							)}
 						</dd>
 					</div>
 				))

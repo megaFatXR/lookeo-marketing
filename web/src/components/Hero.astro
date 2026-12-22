@@ -1,7 +1,7 @@
 ---
-import { BRAND_NAME, TAGLINE } from '../consts';
+import { BRAND_NAME, PLATFORMS_NOTE, TAGLINE } from '../consts';
 import { withBase } from '../lib/url';
-import AppStoreButton from './AppStoreButton.astro';
+import StoreButtons from './StoreButtons.astro';
 import Logo from './Logo.astro';
 import HeroTryOn from './HeroTryOn.astro';
 ---
@@ -32,8 +32,8 @@ import HeroTryOn from './HeroTryOn.astro';
 		</p>
 		<p class="try-on"><strong>Then see it on you.</strong> Try any look on a photo of yourself, and know it works before you&nbsp;buy.</p>
 		<div class="cta">
-			<AppStoreButton />
-			<p class="note">Free to style. For iPhone.</p>
+			<StoreButtons />
+			<p class="note">Free to style. {PLATFORMS_NOTE}</p>
 		</div>
 	</div>
 

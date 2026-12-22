@@ -1,0 +1,55 @@
+---
+// The download buttons, side by side: Apple's (a badge, or "Coming soon" until
+// APP_RELEASED) and a Google Play link. The Play link is a plain pill in the site's
+// style rather than Google's badge, which is Google's artwork to download.
+import AppStoreButton from './AppStoreButton.astro';
+import { PLAY_STORE_URL } from '../consts';
+---
+
+<div class="stores">
+	<a class="play" href={PLAY_STORE_URL}>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" />
+		</svg>
+		<span>Get it on Google&nbsp;Play</span>
+	</a>
+	<AppStoreButton />
+</div>
+
+<style>
+	.stores {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.play {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 3.5rem;
+		padding: 0.75rem 1.5rem;
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--accent-text);
+		font-weight: 600;
+		line-height: 1.25;
+		text-decoration: none;
+	}
+
+	.play:hover {
+		opacity: 0.9;
+	}
+
+	.play:focus-visible {
+		outline: 2px solid var(--text);
+		outline-offset: 3px;
+	}
+
+	.play svg {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+</style>

@@ -1,5 +1,5 @@
 ---
-import AppStoreButton from '../components/AppStoreButton.astro';
+import StoreButtons from '../components/StoreButtons.astro';
 import Different from '../components/Different.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
@@ -10,7 +10,7 @@ import Lookbook from '../components/Lookbook.astro';
 import PrivacyNote from '../components/PrivacyNote.astro';
 import Steps from '../components/Steps.astro';
 import TriedOn from '../components/TriedOn.astro';
-import { APP_RELEASED, APP_STORE_URL, BRAND_NAME, SITE_DESCRIPTION } from '../consts';
+import { APP_RELEASED, APP_STORE_URL, BRAND_NAME, PLAY_STORE_URL, SITE_DESCRIPTION } from '../consts';
 import Base from '../layouts/Base.astro';
 import { withBase } from '../lib/url';
 
@@ -42,8 +42,10 @@ const faq = [
 		a: `<p>No. A try-on shows the style, not how a size fits. Check the shop’s size guide before you buy.</p>`,
 	},
 	{
-		q: 'Is it only for iPhone?',
-		a: `<p>Yes, for now. ${BRAND_NAME} needs an iPhone with iOS 26 or later.</p>`,
+		q: 'Which phones does it work on?',
+		a: APP_RELEASED
+			? `<p>${BRAND_NAME} is on <a href="${APP_STORE_URL}">iPhone</a>, with iOS 26 or later, and on <a href="${PLAY_STORE_URL}">Android</a>, version 9 or later.</p>`
+			: `<p>${BRAND_NAME} is on <a href="${PLAY_STORE_URL}">Android</a> now, version 9 or later. The iPhone app, for iOS 26 or later, is coming soon to the App Store.</p>`,
 	},
 	{
 		q: 'Are my photos safe? Is there an age limit?',
@@ -60,11 +62,12 @@ const structuredData = {
 	description: SITE_DESCRIPTION,
 	url: homeUrl,
 	image: new URL(withBase('og.png'), Astro.site).href,
-	operatingSystem: 'iOS 26 or later',
+	operatingSystem: APP_RELEASED ? 'iOS 26 or later, Android 9 or later' : 'Android 9 or later',
 	// The App Store categories: Lifestyle, with Shopping as the secondary one.
 	applicationCategory: 'LifestyleApplication',
 	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-	...(APP_RELEASED ? { installUrl: APP_STORE_URL, sameAs: [APP_STORE_URL] } : {}),
+	installUrl: APP_RELEASED ? [APP_STORE_URL, PLAY_STORE_URL] : PLAY_STORE_URL,
+	sameAs: APP_RELEASED ? [APP_STORE_URL, PLAY_STORE_URL] : [PLAY_STORE_URL],
 };
 ---
 
@@ -85,7 +88,7 @@ const structuredData = {
 			<div class="container inner">
 				<h2 id="download-title">Ready to level up your style?</h2>
 				<p>Tell the stylist what you need, get a whole look made from pieces you can buy, and see it on you.</p>
-				<AppStoreButton />
+				<StoreButtons />
 			</div>
 		</section>
 	</main>
