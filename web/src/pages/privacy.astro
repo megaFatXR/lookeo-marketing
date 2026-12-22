@@ -4,12 +4,12 @@ import Logo from '../components/Logo.astro';
 import { BRAND_NAME, COMPANY_ADDRESS, COMPANY_NAME, CONTACT_EMAIL } from '../consts';
 import Base from '../layouts/Base.astro';
 
-const effective = 'December 18, 2026';
+const effective = 'December 22, 2026';
 
 const providers = [
 	{
 		name: 'Supabase',
-		gets: 'Your account and usage records, what passes through our server, and finished try-ons until your iPhone downloads them',
+		gets: 'Your account and usage records, what passes through our server, and finished try-ons until your phone downloads them',
 		why: 'Runs our server and database',
 		where: 'Database in Frankfurt, Germany',
 	},
@@ -40,15 +40,21 @@ const providers = [
 	{
 		name: 'Apple',
 		gets: 'Your sign-in, purchases and iCloud data, under your agreement with Apple',
-		why: 'Sign in, payments and sync',
+		why: 'Sign in, payments and sync on iPhone, and Sign in with Apple on Android',
 		where: 'Under Apple’s terms',
+	},
+	{
+		name: 'Google (sign-in, Google Play and Drive)',
+		gets: 'Your sign-in, purchases and, if you turn the backup on, your Drive backup, under your agreement with Google',
+		why: 'Sign in, payments and backup on Android',
+		where: 'Under Google’s terms',
 	},
 ];
 
 const retention = [
-	['Photos, briefs, looks and try-ons on your iPhone and iCloud', 'Until you delete them'],
+	['Photos, briefs, looks and try-ons on your phone, and in iCloud or Google Drive', 'Until you delete them'],
 	['Your photo and briefs on our server', 'Only in memory, while the request runs'],
-	['A finished try-on on our server', 'Until your iPhone downloads it, and 7 days at most'],
+	['A finished try-on on our server', 'Until your phone downloads it, and 7 days at most'],
 	['What Google receives', 'Deleted as soon as each request is done, apart from abuse logs kept up to 55 days'],
 	['What OpenAI receives', 'Not stored, apart from abuse logs kept up to 30 days'],
 	['Your account, email address and try-on balance', 'Until you delete your account'],
@@ -77,8 +83,9 @@ const retention = [
 			<h2 id="summary-title">The short version</h2>
 			<ul>
 				<li>
-					<strong>Your photos, briefs, try-ons and looks live on your iPhone</strong> and
-					in your own iCloud. We don’t store them on our servers.
+					<strong>Your photos, briefs, try-ons and looks live on your phone</strong>, and
+					in your own iCloud on iPhone or, if you turn the backup on, your own Google Drive on
+					Android. We don’t store them on our servers.
 				</li>
 				<li>
 					<strong>AI providers do receive them.</strong> To style a look or make a try-on,
@@ -99,15 +106,18 @@ const retention = [
 
 		<h2>Who we are</h2>
 		<p>
-			{BRAND_NAME} is an AI stylist and fitting room for iPhone{
+			{BRAND_NAME} is an AI stylist and fitting room for iPhone and Android{
 				COMPANY_NAME ? `, run by ${COMPANY_NAME}` : ''
 			}. We’re based in {COMPANY_ADDRESS}, and we’re responsible for your data under this policy
 			(the “data controller” in EEA, UK and Swiss law, and the organisation accountable for it
 			under the privacy laws of Canada, Australia and New Zealand). This policy covers the app and this website.
 		</p>
 
-		<h2>What stays on your iPhone</h2>
-		<p>These are kept on your iPhone, and in iCloud if you have it on:</p>
+		<h2>What stays on your phone</h2>
+		<p>
+			These are kept on your phone. On iPhone, they’re also in iCloud if you have it on. On
+			Android, they’re also in your Google Drive if you turn the backup on in the Me tab:
+		</p>
 		<ul>
 			<li>The photos of you that you add.</li>
 			<li>Your briefs and their reference photos.</li>
@@ -120,31 +130,39 @@ const retention = [
 			app deletes it.
 		</p>
 		<p>
-			When you add a photo, {BRAND_NAME} checks on your iPhone that your whole body is in
-			frame, that there’s one person and that the light is good. That check doesn’t
-			leave your iPhone, and we don’t use your photos to identify you.
+			The Android backup goes from your phone straight to a hidden folder in your own Google
+			Drive that only {BRAND_NAME} can open, under Google’s terms. It doesn’t pass through our
+			server, and we can’t see it. You can stop it or delete it in the Me tab. Separately,
+			Android’s own backup to your Google account keeps your concepts, looks and settings, but
+			not your photos or try-ons. Without the Drive backup, your photos and try-ons stay only on
+			the phone, and uninstalling the app deletes them.
 		</p>
 		<p>
-			{BRAND_NAME} asks for your camera only if you choose to take a photo, and it never
-			asks for your location or contacts. Your country is suggested from your iPhone’s
+			When you add a photo, {BRAND_NAME} checks on your phone that your whole body is in
+			frame, that there’s one person and that the light is good. That check doesn’t
+			leave your phone, and we don’t use your photos to identify you.
+		</p>
+		<p>
+			{BRAND_NAME} uses your camera only if you choose to take a photo, and it never
+			asks for your location or contacts. Your country is suggested from your phone’s
 			region setting, and you can change it.
 		</p>
 
 		<h2>What we keep on our server</h2>
 		<ul>
 			<li>
-				<strong>Your account:</strong> a random account ID, your Apple sign-in identifier,
-				and your email address, or the private relay address if you chose Hide My Email.
-				We don’t ask for your name. We also keep a token from Apple so we can revoke your
-				sign-in when you delete your account.
+				<strong>Your account:</strong> a random account ID, your Apple or Google sign-in
+				identifier, and your email address, or the private relay address if you chose
+				Apple’s Hide My Email. We don’t ask for your name. If you sign in with Apple, we also
+				keep a token from Apple so we can revoke your sign-in when you delete your account.
 			</li>
 			<li>
 				<strong>Your try-on balance:</strong> each time try-ons are added, used or refunded.
 			</li>
 			<li>
-				<strong>Your purchases:</strong> the App Store transaction ID, the pack, its price
-				and currency, your storefront, the date, and any refund. Apple handles payment,
-				and we never see your card.
+				<strong>Your purchases:</strong> the App Store transaction ID or Google Play order
+				ID, the pack, its price and currency, your storefront or country, the date, and any
+				refund. Apple or Google handles payment, and we never see your card.
 			</li>
 			<li>
 				<strong>Usage records:</strong> when you ran a brief or a try-on, the AI model it
@@ -182,7 +200,7 @@ const retention = [
 			for nudity, sexual content or violence.
 		</p>
 		<p>
-			The finished try-on waits on our server until your iPhone downloads it, and then
+			The finished try-on waits on our server until your phone downloads it, and then
 			we delete it. If it’s never downloaded, we delete it after 7 days.
 		</p>
 		<p>
@@ -219,7 +237,7 @@ const retention = [
 		<h2>Analytics</h2>
 		<p>
 			We use PostHog’s EU cloud to learn which parts of {BRAND_NAME} work. Events are sent
-			under your random account ID, or a random ID stored on your iPhone before you sign
+			under your random account ID, or a random ID stored on your phone before you sign
 			in, and they cover:
 		</p>
 		<ul>
@@ -237,8 +255,8 @@ const retention = [
 				product’s ID, and whether you come back within seconds.
 			</li>
 			<li>
-				Other actions: opening the share sheet or the try-on packs, and the app asking iOS to
-				show a review prompt.
+				Other actions: opening the share sheet or the try-on packs, and the app asking iOS or
+				Android to show a review prompt.
 			</li>
 			<li>Purchases: the pack, its price and whether it went through.</li>
 			<li>What each request cost us.</li>
@@ -315,14 +333,15 @@ const retention = [
 		<ul>
 			<li>
 				<strong>Your account:</strong> go to the Me tab and tap Delete account. That revokes
-				your Apple sign-in, removes your email address and balance, and deletes your
-				analytics. Unused try-ons are lost.
+				your Apple sign-in if you used it, removes your email address and balance, and
+				deletes your analytics. Unused try-ons are lost.
 			</li>
 			<li>
 				<strong>Your photos and looks:</strong> these aren’t on our servers, so deleting your
 				account doesn’t touch them. Delete them in the app first if you want them gone from
-				your iPhone and iCloud. To delete a photo, long-press it on the Me tab. Try-ons made
-				with it stay until you delete their look.
+				your phone and iCloud. To delete a photo, long-press it on the Me tab. Try-ons made
+				with it stay until you delete their look. On Android, Delete the backup in the Me tab
+				removes {BRAND_NAME}’s folder from your Google Drive.
 			</li>
 		</ul>
 
