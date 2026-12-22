@@ -5,7 +5,7 @@ import { BRAND_NAME, COMPANY_ADDRESS, COMPANY_NAME, CONTACT_EMAIL, GOVERNING_COU
 import Base from '../layouts/Base.astro';
 import { withBase } from '../lib/url';
 
-const effective = 'December 18, 2026';
+const effective = 'December 22, 2026';
 ---
 
 <Base
@@ -38,14 +38,14 @@ const effective = 'December 18, 2026';
 				</li>
 				<li>
 					<strong>Try-ons don’t expire and have no cash value.</strong> A failed try-on is
-					refunded automatically, and refunds for purchases go through Apple.
+					refunded automatically, and refunds for purchases go through Apple or Google Play.
 				</li>
 			</ul>
 		</section>
 
 		<h2>Who we are and this agreement</h2>
 		<p>
-			{BRAND_NAME} is an AI stylist and fitting room for iPhone, {
+			{BRAND_NAME} is an AI stylist and fitting room for iPhone and Android, {
 				COMPANY_NAME ? `run by ${COMPANY_NAME} and ` : ''
 			}based in {COMPANY_ADDRESS} (“we” or “us”).
 			These terms are an agreement between you and us for using the app. By using {BRAND_NAME},
@@ -56,8 +56,8 @@ const effective = 'December 18, 2026';
 
 		<h2>Who can use {BRAND_NAME}</h2>
 		<p>
-			You must be 18 or older, and you confirm that when you add a photo. You need an Apple
-			account to sign in, and you’re responsible for what happens under your account. Use
+			You must be 18 or older, and you confirm that when you add a photo. You need an Apple or
+			Google account to sign in, and you’re responsible for what happens under your account. Use
 			{BRAND_NAME} only for yourself, not on behalf of a business.
 		</p>
 
@@ -113,7 +113,8 @@ const effective = 'December 18, 2026';
 		<ul>
 			<li>
 				<strong>Packs:</strong> you can buy packs of try-ons in the app. Apple takes the
-				payment, under Apple’s terms. New accounts get a few try-ons free.
+				payment on iPhone, and Google Play on Android, under their own terms. New accounts
+				get a few try-ons free.
 			</li>
 			<li>
 				<strong>Using them:</strong> each try-on uses one. If a try-on fails, it’s refunded
@@ -126,15 +127,16 @@ const effective = 'December 18, 2026';
 				account.
 			</li>
 			<li>
-				<strong>Refunds:</strong> ask Apple for a refund of a purchase at
-				<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. If Apple
-				refunds a pack, we remove the try-ons it gave you.
+				<strong>Refunds:</strong> on iPhone, ask Apple for a refund at
+				<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. On Android,
+				ask Google Play, as <a href="https://support.google.com/googleplay/answer/2479637">Google’s refund help</a> explains. If
+				Apple or Google refunds a pack, we remove the try-ons it gave you.
 			</li>
 		</ul>
 		<p>
 			Try-ons are delivered as soon as you buy them. If you’re in the EEA or UK, you agree to
 			that, and you understand that you then lose the 14-day right to cancel. This doesn’t
-			affect refunds you can get from Apple or your other legal rights.
+			affect refunds you can get from Apple or Google Play, or your other legal rights.
 		</p>
 
 		<h2>Fair use</h2>
@@ -173,9 +175,10 @@ const effective = 'December 18, 2026';
 			Zealand’s Consumer Guarantees Act.
 		</p>
 
-		<h2>Apple</h2>
+		<h2>Apple and Google</h2>
 		<p>
-			These terms are between you and us, not Apple, and we’re responsible for {BRAND_NAME}, not
+			If you got {BRAND_NAME} from the App Store, this paragraph and the next apply. These
+			terms are between you and us, not Apple, and we’re responsible for {BRAND_NAME}, not
 			Apple. Apple has no obligation to maintain or support the app. If {BRAND_NAME} fails to
 			meet a warranty that applies, you can tell Apple, and Apple will refund the price you
 			paid for the app, if any. Apple has no other warranty obligation for it.
@@ -187,6 +190,11 @@ const effective = 'December 18, 2026';
 			US embargo, and not on a US list of prohibited or restricted parties. Apple and its
 			subsidiaries are third-party beneficiaries of these terms and can enforce them against
 			you.
+		</p>
+		<p>
+			If you got {BRAND_NAME} from Google Play, Google Play’s terms also apply to your download
+			and purchases. These terms are between you and us, not Google, and we, not Google, are
+			responsible for {BRAND_NAME} and handle any claims about it.
 		</p>
 
 		<h2>Changes to these terms</h2>
